@@ -1,0 +1,22 @@
+# Dependencias y entornos
+vendor/
+node_modules/
+.env
+
+# Archivos subidos por usuarios (no versionar)
+uploads/evidencia/*
+!uploads/evidencia/.gitkeep
+
+# Configuración local de base de datos
+config/db.local.php
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo

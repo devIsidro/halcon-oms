@@ -1,0 +1,23 @@
+Options -Indexes
+
+# Proteger carpeta de uploads
+<FilesMatch "\.(php|phtml|php3|php4|php5|phps)$">
+    <If "%{REQUEST_URI} =~ m#^/uploads/#">
+        Order Allow,Deny
+        Deny from all
+    </If>
+</FilesMatch>
+
+# Redirigir a login si no está autenticado (manejado en PHP)
+DirectoryIndex index.php
+
+# Limpiar URLs (opcional)
+RewriteEngine On
+RewriteBase /
+
+# Bloquear acceso directo a archivos sensibles
+RewriteRule ^config/ - [F,L]
+
+# Permitir acceso a assets y uploads
+RewriteRule ^assets/ - [L]
+RewriteRule ^uploads/ - [L]
